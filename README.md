@@ -6,6 +6,12 @@ So this is in other words some kind of hybrid of [watermill-googlecloud](https:/
 
 At Dentech, we use this library together with our custom [dentech-floss/watermill-opentelemetry-go-extra](https://github.com/dentech-floss/watermill-opentelemetry-go-extra) lib to get Opentelemetry traces propagated from publishers to subscribers (child span).
 
+## Install
+
+```
+go get github.com/dentech-floss/watermill-googlecloud-http@v0.1.5
+```
+
 ## Usage
 
 ### For subscribers

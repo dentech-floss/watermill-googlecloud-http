@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version bump type"
+        type: choice
+        options:
+          - patch
+          - minor
+        default: patch
+        required: true
+  pull_request:
+    types:
+      - closed
+    branches:
+      - master
+
+permissions: {}
+
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+    uses: dentech-floss/releasebot/.github/workflows/prepare-release.yml@v1
+    with:
+      bump: ${{ inputs.bump }}
+    secrets:
+      app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+  tag:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: write
+    uses: dentech-floss/releasebot/.github/workflows/tag-release.yml@v1
