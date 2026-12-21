@@ -9,7 +9,7 @@ At Dentech, we use this library together with our custom [dentech-floss/watermil
 ## Install
 
 ```
-go get github.com/dentech-floss/watermill-googlecloud-http@v0.1.5
+go get github.com/dentech-floss/watermill-googlecloud-http@v0.1.6
 ```
 
 ## Usage
